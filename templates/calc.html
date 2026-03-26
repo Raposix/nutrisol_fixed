@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadoras - Nutrisol</title>
+    <!-- Importando a fonte Urbanist do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #1e7e34;
+            --light-green: #4ade80;
+            --accent-gradient: linear-gradient(135deg, #1e7e34 0%, #4ade80 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Urbanist', sans-serif;
+            background: linear-gradient(135deg, #0a0f1a 0%, #111827 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 20px auto;
+            background: #1e293b;
+            border-radius: 32px;
+            padding: clamp(20px, 5vw, 40px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            flex: 1;
+        }
+
+        h1 {
+            color: #f8fafc;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        /* Estilo das Abas em formato de Pílula */
+        .tabs-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .tabs-pill {
+            display: flex;
+            background: #0f172a;
+            padding: 5px;
+            border-radius: 100px;
+            border: 1px solid #334155;
+            width: 100%;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 12px 10px;
+            background: transparent;
+            border: none;
+            border-radius: 100px;
+            cursor: pointer;
+            font-size: clamp(13px, 3vw, 15px);
+            font-weight: 700;
+            color: #94a3b8;
+            transition: all 0.3s ease;
+            font-family: 'Urbanist', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tab-button.active {
+            background: #334155;
+            color: var(--light-green);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .tab-content {
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #f8fafc;
+            margin-bottom: 20px;
+            font-size: clamp(1.1rem, 4vw, 1.4rem);
+            font-weight: 700;
+            text-align: center;
+        }
+
+        form {
+            display: grid;
+            gap: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #64748b;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-left: 4px;
+        }
+
+        select, input[type="number"] {
+            width: 100%;
+            padding: 12px 16px;
+            background-color: #0f172a;
+            border: 2px solid #334155;
+            border-radius: 16px;
+            font-size: 16px;
+            color: #94a3b8;
+            font-family: 'Urbanist', sans-serif;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        select:focus, input[type="number"]:focus {
+            border-color: var(--light-green);
+            color: #f8fafc;
+            box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.1);
+        }
+
+        button[type="submit"] {
+            padding: 16px;
+            background: var(--accent-gradient);
+            color: #ffffff;
+            border: none;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            font-family: 'Urbanist', sans-serif;
+            box-shadow: 0 10px 15px -3px rgba(30, 126, 52, 0.3);
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(30, 126, 52, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .resultado {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(74, 222, 128, 0.1);
+            border: 1px solid rgba(74, 222, 128, 0.2);
+            border-radius: 20px;
+            text-align: center;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .resultado h3 {
+            color: var(--light-green);
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .resultado strong {
+            color: #f8fafc;
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
+            font-weight: 800;
+            display: block;
+            margin: 5px 0;
+        }
+
+        .resultado em {
+            color: #64748b;
+            font-size: 12px;
+            font-style: normal;
+        }
+
+        .voltar-link {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .voltar-link:hover {
+            color: #f8fafc;
+        }
+
+        /* Rodapé Personalizado */
+        footer {
+            padding: 30px 20px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .footer-link {
+            text-decoration: none;
+            color: #64748b;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 12px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            white-space: nowrap;
+        }
+
+        .footer-link:hover {
+            color: #f8fafc;
+            transform: translateY(-5px);
+            border-color: rgba(74, 222, 128, 0.3);
+            background: rgba(74, 222, 128, 0.05);
+            box-shadow: 0 10px 20px -5px rgba(30, 126, 52, 0.2);
+        }
+
+        .footer-link::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(74, 222, 128, 0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .footer-link:hover::before {
+            left: 100%;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 480px) {
+            .container { padding: 20px; border-radius: 24px; }
+            .tabs-pill { border-radius: 15px; }
+            .tab-button { border-radius: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <div class="tabs-wrapper">
+            <div class="tabs-pill">
+                <button class="tab-button active" onclick="trocarAba('peso', event)">
+                    <i class="fas fa-weight-scale"></i> Peso
+                </button>
+                <button class="tab-button" onclick="trocarAba('altura', event)">
+                    <i class="fas fa-ruler-vertical"></i> Altura
+                </button>
+            </div>
+        </div>
+        
+        <!-- Aba de Peso -->
+        <div id="aba-peso" class="tab-content" style="display: block;">
+            <h2>Estimativa de Peso</h2>
+            <form method="POST">
+                <input type="hidden" name="tipo_calculo" value="peso">
+                <div class="input-group">
+                    <label for="sexo_peso">Sexo</label>
+                    <select name="sexo" id="sexo_peso" required>
+                        <option value="" disabled selected>Selecione...</option>
+                        <option value="Masculino">Masculino</option>
+                        <option value="Feminino">Feminino</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="cb">Circunferência do Braço (cm)</label>
+                    <input type="number" name="cb" id="cb" step="0.1" placeholder="0.0" required>
+                </div>
+                <div class="input-group">
+                    <label for="cp">Circunferência da Panturrilha (cm)</label>
+                    <input type="number" name="cp" id="cp" step="0.1" placeholder="0.0" required>
+                </div>
+                <div class="input-group">
+                    <label for="pcse">Prega Cutânea Subescapular (mm)</label>
+                    <input type="number" name="pcse" id="pcse" step="0.1" placeholder="0.0" required>
+                </div>
+                <div class="input-group">
+                    <label for="aj_peso">Altura do Joelho (cm)</label>
+                    <input type="number" name="aj" id="aj_peso" step="0.1" placeholder="0.0" required>
+                </div>
+                <button type="submit">Calcular Peso Estimado</button>
+            </form>
+
+            {% if resultado_peso %}
+            <div class="resultado">
+                <h3>Peso Estimado</h3>
+                <strong>{{ resultado_peso }} kg</strong>
+                <em>Fórmula de Chumlea (1988)</em>
+            </div>
+            {% endif %}
+        </div>
+        
+        <!-- Aba de Altura -->
+        <div id="aba-altura" class="tab-content" style="display: none;">
+            <h2>Estimativa de Altura</h2>
+            <form method="POST">
+                <input type="hidden" name="tipo_calculo" value="altura">
+                <div class="input-group">
+                    <label for="sexo_altura">Sexo</label>
+                    <select name="sexo" id="sexo_altura" required>
+                        <option value="" disabled selected>Selecione...</option>
+                        <option value="Masculino">Masculino</option>
+                        <option value="Feminino">Feminino</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="aj_altura">Altura do Joelho (cm)</label>
+                    <input type="number" name="aj" id="aj_altura" step="0.1" placeholder="0.0" required>
+                </div>
+                <div class="input-group">
+                    <label for="idade">Idade (anos)</label>
+                    <input type="number" name="idade" id="idade" step="1" placeholder="0" required>
+                </div>
+                <button type="submit">Calcular Altura Estimada</button>
+            </form>
+
+            {% if resultado_altura %}
+            <div class="resultado">
+                <h3>Altura Estimada</h3>
+                <strong>{{ resultado_altura }} cm</strong>
+                <em>Fórmula de Chumlea (1985)</em>
+            </div>
+            {% endif %}
+        </div>
+
+        <a href="/" class="voltar-link">← Voltar para o início</a>
+    </div>
+
+    <footer>
+        <a href="https://github.com/Raposix" target="_blank" class="footer-link">
+            <i class="fab fa-github"></i> Feito com ☕ por Raposixx
+        </a>
+    </footer>
+
+    <script>
+        function trocarAba(aba, event) {
+            document.getElementById('aba-peso').style.display = 'none';
+            document.getElementById('aba-altura').style.display = 'none';
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('aba-' + aba).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
